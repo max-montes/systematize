@@ -1,6 +1,6 @@
 ---
 name: systematize
-description: Turn a repeated process, a repeated correction or a recurring failure into a skill, instruction, memory, automation or fix, and mine recent sessions for candidates. Use when the user agrees to systematize work, asks to stop repeating something by hand, or a run asks to mine sessions.
+description: Turn a repeated process, a repeated correction or a recurring failure into a skill, instruction, memory, automation or fix, and mine recent sessions for candidates. Use when the user agrees to systematize work or fix a skill they corrected, asks to stop repeating something by hand, or a run asks to mine sessions.
 ---
 
 # Systematize
@@ -9,9 +9,10 @@ Turns work the user keeps repeating into something that runs without being expla
 
 Every always-on instruction and every skill description is read in every session, so each one has to save more than it costs. Prefer changing an artifact that exists to adding a new one, and prefer no artifact to a weak one.
 
-Two workflows:
+Three workflows:
 
 - **Capture** (below): turn one known pattern into an artifact, with the user's approval.
+- **Fix a skill** (below): change a skill after the user corrected how it did something.
 - **Mine**: find patterns across recent sessions and propose them. Follow [mine.md](mine.md).
 
 ## Capture
@@ -39,6 +40,17 @@ Two workflows:
    ```
 
    Use `declined` instead of `built` when the user says no; a declined pattern is never raised again. A built one stays tracked: the miner raises it again if the user has to repeat themselves after the fix.
+
+## Fixing a skill
+
+When the user corrected how a skill did something:
+
+1. Find the sentence in the skill that led to the mistake, or the gap where one was missing.
+2. Change that sentence, or add one where the gap is. Don't append rules at the end or rewrite the file: a rewrite loses detail that earlier fixes put there.
+3. State the fix as a rule with its reason, not as the one incident. Scope it to the situation the user corrected, so it doesn't undo what the skill says for other cases.
+4. Show the user the before and after, and wait for a yes.
+5. Edit a user skill in place. A repo skill is a code change: do it in a coding session and open a pull request.
+6. If the correction was a ledger pattern coming back, meaning the user had to repeat what that pattern's label describes (`ledger.mjs show` lists the labels), record the outcome again as in step 6 of Capture. That moves the fix date, so the miner judges the new fix and not the old one. Otherwise leave the ledger alone.
 
 ## Writing a skill that holds up
 
